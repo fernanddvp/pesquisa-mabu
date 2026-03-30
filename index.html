@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pesquisa de Satisfação – My Mabu Homes</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #f0f4f8;
+      color: #333;
+    }
+
+    header {
+      background: #0d3b6e;
+      color: white;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    header p {
+      font-size: 0.88rem;
+      opacity: 0.75;
+      margin-top: 6px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 36px auto;
+      padding: 0 16px 80px;
+    }
+
+    .intro-card {
+      background: white;
+      border-radius: 10px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      border-left: 5px solid #0d3b6e;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      line-height: 1.7;
+      color: #555;
+      font-size: 0.93rem;
+    }
+
+    .block {
+      background: white;
+      border-radius: 10px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+
+    .block-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #0d3b6e;
+      margin-bottom: 22px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e0e7ef;
+    }
+
+    .question {
+      margin-bottom: 28px;
+    }
+
+    .question:last-child { margin-bottom: 0; }
+
+    .q-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1.55;
+      color: #1a1a1a;
+      font-size: 0.94rem;
+    }
+
+    .q-label .req { color: #c0392b; margin-left: 3px; }
+
+    input[type="text"] {
+      width: 100%;
+      border: 1.5px solid #cdd5de;
+      border-radius: 7px;
+      padding: 10px 13px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: #333;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #0d3b6e;
+    }
+
+    .options { display: flex; flex-direction: column; gap: 8px; }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid #cdd5de;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option:hover {
+      border-color: #0d3b6e;
+      background: #eef3fa;
+    }
+
+    .option input[type="radio"],
+    .option input[type="checkbox"] {
+      accent-color: #0d3b6e;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option span { font-size: 0.91rem; color: #444; }
+
+    /* Tabela de avaliação Q5 */
+    .eval-wrap { overflow-x: auto; margin-top: 6px; }
+
+    table.eval {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 500px;
+    }
+
+    table.eval thead th {
+      background: #eef3fa;
+      color: #0d3b6e;
+      font-weight: 700;
+      padding: 9px 6px;
+      text-align: center;
+      border: 1px solid #cdd5de;
+      font-size: 0.78rem;
+    }
+
+    table.eval thead th:first-child { text-align: left; padding-left: 12px; }
+
+    table.eval tbody tr { border: 1px solid #dde4ec; }
+    table.eval tbody tr:nth-child(even) { background: #f7f9fc; }
+
+    table.eval tbody td {
+      padding: 10px 6px;
+      text-align: center;
+      border: 1px solid #dde4ec;
+      font-size: 0.85rem;
+      color: #444;
+    }
+
+    table.eval tbody td:first-child {
+      text-align: left;
+      padding-left: 12px;
+    }
+
+    table.eval input[type="radio"] {
+      accent-color: #0d3b6e;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    textarea {
+      width: 100%;
+      border: 1.5px solid #cdd5de;
+      border-radius: 7px;
+      padding: 12px 13px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: #333;
+      resize: vertical;
+      min-height: 110px;
+      transition: border-color 0.15s;
+    }
+
+    textarea:focus { outline: none; border-color: #0d3b6e; }
+
+    .outro-wrap { margin-top: 12px; display: none; }
+    .outro-wrap.show { display: block; }
+
+    .submit-area { text-align: center; margin-top: 32px; }
+
+    button[type="submit"] {
+      background: #0d3b6e;
+      color: white;
+      border: none;
+      padding: 14px 52px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+      letter-spacing: 0.4px;
+    }
+
+    button[type="submit"]:hover { background: #0a2e57; }
+    button[type="submit"]:disabled { background: #999; cursor: not-allowed; }
+
+    #success {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+
+    #success .icon { font-size: 3.5rem; margin-bottom: 18px; }
+    #success h2 { color: #0d3b6e; font-size: 1.3rem; margin-bottom: 10px; }
+    #success p { color: #666; line-height: 1.65; font-size: 0.93rem; }
+
+    .error-msg {
+      color: #c0392b;
+      font-size: 0.82rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .field-error input[type="text"],
+    .field-error textarea { border-color: #c0392b; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Pesquisa de Satisfação – My Mabu Homes</h1>
+  <p>Sua opinião é muito importante para nós</p>
+</header>
+
+<div class="container">
+
+  <div class="intro-card">
+    Prezado(a) proprietário(a),<br><br>
+    Queremos ouvir você para seguir melhorando a experiência no My Mabu Homes.
+    Esta pesquisa é breve e aborda pontos gerais da sua satisfação como proprietário, incluindo hospedagem e serviços.
+    Suas respostas serão analisadas de forma consolidada, e a sua participação é muito importante para orientar as próximas melhorias.<br><br>
+    <strong>Obrigado por contribuir!</strong>
+  </div>
+
+  <form id="survey-form" novalidate>
+
+    <!-- BLOCO 1 -->
+    <div class="block">
+      <div class="block-title">Bloco 1 – Perfil de uso</div>
+
+      <div class="question" id="wrap-q1">
+        <label class="q-label">1. Número da unidade / cota / apartamento: <span class="req">*</span></label>
+        <input type="text" id="q1" name="q1" placeholder="Ex: 301-A" />
+        <div class="error-msg" id="err-q1">Por favor, informe o número da sua unidade.</div>
+      </div>
+
+      <div class="question" id="wrap-q2">
+        <label class="q-label">2. Com que frequência você tem utilizado sua cota nos últimos anos? <span class="req">*</span></label>
+        <div class="options">
+          <label class="option"><input type="radio" name="q2" value="Todos os anos" /><span>Todos os anos</span></label>
+          <label class="option"><input type="radio" name="q2" value="Na maioria dos anos" /><span>Na maioria dos anos</span></label>
+          <label class="option"><input type="radio" name="q2" value="De vez em quando" /><span>De vez em quando</span></label>
+          <label class="option"><input type="radio" name="q2" value="Usei poucas vezes" /><span>Usei poucas vezes</span></label>
+          <label class="option"><input type="radio" name="q2" value="Ainda não utilizei" /><span>Ainda não utilizei</span></label>
+        </div>
+        <div class="error-msg" id="err-q2">Por favor, selecione uma opção.</div>
+      </div>
+
+      <div class="question">
+        <label class="q-label">3. Quando você utiliza sua cota, geralmente vem:</label>
+        <div class="options">
+          <label class="option"><input type="radio" name="q3" value="Em família (com crianças)" /><span>Em família (com crianças)</span></label>
+          <label class="option"><input type="radio" name="q3" value="Em casal" /><span>Em casal</span></label>
+          <label class="option"><input type="radio" name="q3" value="Com amigos" /><span>Com amigos</span></label>
+          <label class="option"><input type="radio" name="q3" value="Sozinho(a)" /><span>Sozinho(a)</span></label>
+          <label class="option"><input type="radio" name="q3" value="Depende da ocasião" /><span>Depende da ocasião</span></label>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCO 2 -->
+    <div class="block">
+      <div class="block-title">Bloco 2 – Satisfação geral com o My Mabu Homes</div>
+
+      <div class="question" id="wrap-q4">
+        <label class="q-label">4. De forma geral, quão satisfeito(a) você está com o My Mabu Homes? <span class="req">*</span></label>
+        <div class="options">
+          <label class="option"><input type="radio" name="q4" value="Muito satisfeito(a)" /><span>Muito satisfeito(a)</span></label>
+          <label class="option"><input type="radio" name="q4" value="Satisfeito(a)" /><span>Satisfeito(a)</span></label>
+          <label class="option"><input type="radio" name="q4" value="Neutro(a)" /><span>Neutro(a)</span></label>
+          <label class="option"><input type="radio" name="q4" value="Insatisfeito(a)" /><span>Insatisfeito(a)</span></label>
+          <label class="option"><input type="radio" name="q4" value="Muito insatisfeito(a)" /><span>Muito insatisfeito(a)</span></label>
+        </div>
+        <div class="error-msg" id="err-q4">Por favor, selecione uma opção.</div>
+      </div>
+
+      <div class="question" id="wrap-q5">
+        <label class="q-label">5. Como você avalia os seguintes aspectos do My Mabu Homes? <span class="req">*</span></label>
+        <div class="eval-wrap">
+          <table class="eval">
+            <thead>
+              <tr>
+                <th>Aspecto</th>
+                <th>Ótimo</th>
+                <th>Bom</th>
+                <th>Regular</th>
+                <th>Ruim</th>
+                <th>Péssimo</th>
+                <th>Não utilizei</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Limpeza do apartamento</td>
+                <td><input type="radio" name="q5a" value="Ótimo" /></td>
+                <td><input type="radio" name="q5a" value="Bom" /></td>
+                <td><input type="radio" name="q5a" value="Regular" /></td>
+                <td><input type="radio" name="q5a" value="Ruim" /></td>
+                <td><input type="radio" name="q5a" value="Péssimo" /></td>
+                <td><input type="radio" name="q5a" value="Não utilizei" /></td>
+              </tr>
+              <tr>
+                <td>Áreas comuns (piscinas, corredores, elevadores, etc.)</td>
+                <td><input type="radio" name="q5b" value="Ótimo" /></td>
+                <td><input type="radio" name="q5b" value="Bom" /></td>
+                <td><input type="radio" name="q5b" value="Regular" /></td>
+                <td><input type="radio" name="q5b" value="Ruim" /></td>
+                <td><input type="radio" name="q5b" value="Péssimo" /></td>
+                <td><input type="radio" name="q5b" value="Não utilizei" /></td>
+              </tr>
+              <tr>
+                <td>Atendimento da equipe (recepção, governança, etc.)</td>
+                <td><input type="radio" name="q5c" value="Ótimo" /></td>
+                <td><input type="radio" name="q5c" value="Bom" /></td>
+                <td><input type="radio" name="q5c" value="Regular" /></td>
+                <td><input type="radio" name="q5c" value="Ruim" /></td>
+                <td><input type="radio" name="q5c" value="Péssimo" /></td>
+                <td><input type="radio" name="q5c" value="Não utilizei" /></td>
+              </tr>
+              <tr>
+                <td>Restaurante / alimentos e bebidas</td>
+                <td><input type="radio" name="q5d" value="Ótimo" /></td>
+                <td><input type="radio" name="q5d" value="Bom" /></td>
+                <td><input type="radio" name="q5d" value="Regular" /></td>
+                <td><input type="radio" name="q5d" value="Ruim" /></td>
+                <td><input type="radio" name="q5d" value="Péssimo" /></td>
+                <td><input type="radio" name="q5d" value="Não utilizei" /></td>
+              </tr>
+              <tr>
+                <td>Café da manhã</td>
+                <td><input type="radio" name="q5e" value="Ótimo" /></td>
+                <td><input type="radio" name="q5e" value="Bom" /></td>
+                <td><input type="radio" name="q5e" value="Regular" /></td>
+                <td><input type="radio" name="q5e" value="Ruim" /></td>
+                <td><input type="radio" name="q5e" value="Péssimo" /></td>
+                <td><input type="radio" name="q5e" value="Não utilizei" /></td>
+              </tr>
+              <tr>
+                <td>Atividades de lazer / recreação</td>
+                <td><input type="radio" name="q5f" value="Ótimo" /></td>
+                <td><input type="radio" name="q5f" value="Bom" /></td>
+                <td><input type="radio" name="q5f" value="Regular" /></td>
+                <td><input type="radio" name="q5f" value="Ruim" /></td>
+                <td><input type="radio" name="q5f" value="Péssimo" /></td>
+                <td><input type="radio" name="q5f" value="Não utilizei" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="error-msg" id="err-q5">Por favor, avalie todos os aspectos.</div>
+      </div>
+
+      <div class="question" id="wrap-q6">
+        <label class="q-label">6. De forma geral, quão satisfeito(a) você está com o Blue Park? <span class="req">*</span></label>
+        <div class="options">
+          <label class="option"><input type="radio" name="q6" value="Muito satisfeito(a)" /><span>Muito satisfeito(a)</span></label>
+          <label class="option"><input type="radio" name="q6" value="Satisfeito(a)" /><span>Satisfeito(a)</span></label>
+          <label class="option"><input type="radio" name="q6" value="Neutro(a)" /><span>Neutro(a)</span></label>
+          <label class="option"><input type="radio" name="q6" value="Insatisfeito(a)" /><span>Insatisfeito(a)</span></label>
+          <label class="option"><input type="radio" name="q6" value="Muito insatisfeito(a)" /><span>Muito insatisfeito(a)</span></label>
+        </div>
+        <div class="error-msg" id="err-q6">Por favor, selecione uma opção.</div>
+      </div>
+    </div>
+
+    <!-- BLOCO 3 -->
+    <div class="block">
+      <div class="block-title">Bloco 3 – Chegada e saída</div>
+
+      <div class="question" id="wrap-q7">
+        <label class="q-label">7. Como você avalia a sua experiência de chegada (check-in) e saída (check-out) no My Mabu Homes? <span class="req">*</span></label>
+        <div class="options">
+          <label class="option"><input type="radio" name="q7" value="Ótimo" /><span>Ótimo</span></label>
+          <label class="option"><input type="radio" name="q7" value="Bom" /><span>Bom</span></label>
+          <label class="option"><input type="radio" name="q7" value="Regular" /><span>Regular</span></label>
+          <label class="option"><input type="radio" name="q7" value="Ruim" /><span>Ruim</span></label>
+          <label class="option"><input type="radio" name="q7" value="Péssimo" /><span>Péssimo</span></label>
+          <label class="option"><input type="radio" name="q7" value="Não me recordo / nunca utilizei" /><span>Não me recordo / nunca utilizei</span></label>
+        </div>
+        <div class="error-msg" id="err-q7">Por favor, selecione uma opção.</div>
+      </div>
+    </div>
+
+    <!-- BLOCO 4 -->
+    <div class="block">
+      <div class="block-title">Bloco 4 – Preferência de período</div>
+
+      <div class="intro-card" style="margin-bottom:20px; box-shadow:none; border-left-color:#4a90d9;">
+        Estamos avaliando formas de organizar melhor os períodos de hospedagem, distribuindo dias de entrada e saída para melhorar a experiência de todos os proprietários.
+      </div>
+
+      <div class="question" id="wrap-q8">
+        <label class="q-label">8. Considerando duas opções de período de hospedagem, qual delas você prefere? <span class="req">*</span></label>
+        <div class="options">
+          <label class="option"><input type="radio" name="q8" value="Sábado a sábado" /><span>De <strong>sábado a sábado</strong></span></label>
+          <label class="option"><input type="radio" name="q8" value="Segunda a segunda" /><span>De <strong>segunda a segunda</strong></span></label>
+          <label class="option"><input type="radio" name="q8" value="Sem preferência" /><span>Não tenho preferência</span></label>
+        </div>
+        <div class="error-msg" id="err-q8">Por favor, selecione uma opção.</div>
+      </div>
+
+      <div class="question" id="wrap-q9">
+        <label class="q-label">9. O que mais pesaria na sua escolha entre sábado a sábado ou segunda a segunda? <span class="req">*</span></label>
+        <div class="options">
+          <label class="option"><input type="radio" name="q9" value="Facilitar minha rotina de trabalho/estudos" /><span>Facilitar minha rotina de trabalho/estudos</span></label>
+          <label class="option"><input type="radio" name="q9" value="Melhor aproveitamento de lazer no fim de semana" /><span>Melhor aproveitamento de lazer no fim de semana</span></label>
+          <label class="option"><input type="radio" name="q9" value="Menos movimento/filas na chegada e saída" /><span>Menos movimento/filas na chegada e saída</span></label>
+          <label class="option"><input type="radio" name="q9" value="Viagem / deslocamento (passagens, trânsito, etc.)" /><span>Viagem / deslocamento (passagens, trânsito, etc.)</span></label>
+          <label class="option"><input type="radio" name="q9" id="q9-outro-radio" value="Outro motivo" /><span>Outro motivo (especifique abaixo)</span></label>
+        </div>
+        <div class="error-msg" id="err-q9">Por favor, selecione uma opção.</div>
+        <div class="outro-wrap" id="outro-wrap">
+          <input type="text" id="q9_outro" name="q9_outro" placeholder="Descreva o motivo..." />
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCO 5 -->
+    <div class="block">
+      <div class="block-title">Bloco 5 – Perguntas abertas</div>
+
+      <div class="question">
+        <label class="q-label">10. Na sua opinião, quais são os principais pontos fortes do My Mabu Homes?</label>
+        <textarea id="q10" name="q10" placeholder="Escreva aqui sua resposta..."></textarea>
+      </div>
+
+      <div class="question">
+        <label class="q-label">11. Quais são os principais pontos que você acredita que podemos melhorar?</label>
+        <textarea id="q11" name="q11" placeholder="Escreva aqui sua resposta..."></textarea>
+      </div>
+
+      <div class="question">
+        <label class="q-label">12. Gostaria de deixar algum comentário ou sugestão adicional sobre sua experiência como proprietário(a)?</label>
+        <textarea id="q12" name="q12" placeholder="Escreva aqui sua resposta..."></textarea>
+      </div>
+    </div>
+
+    <div class="submit-area">
+      <button type="submit" id="btn-submit">Enviar respostas</button>
+    </div>
+
+  </form>
+
+  <div id="success">
+    <div class="icon">✅</div>
+    <h2>Obrigado pela sua participação!</h2>
+    <p>Suas respostas foram registradas com sucesso.<br>
+    Elas vão nos ajudar a aprimorar serviços, estrutura e a forma de organização dos períodos de hospedagem, sempre buscando a melhor experiência para os proprietários do My Mabu Homes.</p>
+  </div>
+
+</div>
+
+<script>
+  // Mostrar campo "outro motivo" se selecionado
+  document.querySelectorAll('input[name="q9"]').forEach(function(radio) {
+    radio.addEventListener('change', function() {
+      var wrap = document.getElementById('outro-wrap');
+      if (this.value === 'Outro motivo') {
+        wrap.classList.add('show');
+      } else {
+        wrap.classList.remove('show');
+        document.getElementById('q9_outro').value = '';
+      }
+    });
+  });
+
+  // Validação e envio
+  document.getElementById('survey-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var valid = true;
+
+    // Q1
+    var q1 = document.getElementById('q1').value.trim();
+    var wrapQ1 = document.getElementById('wrap-q1');
+    if (!q1) {
+      document.getElementById('err-q1').style.display = 'block';
+      wrapQ1.classList.add('field-error');
+      valid = false;
+    } else {
+      document.getElementById('err-q1').style.display = 'none';
+      wrapQ1.classList.remove('field-error');
+    }
+
+    // Radios obrigatórios
+    var requiredRadios = [
+      { name: 'q2', errId: 'err-q2' },
+      { name: 'q4', errId: 'err-q4' },
+      { name: 'q6', errId: 'err-q6' },
+      { name: 'q7', errId: 'err-q7' },
+      { name: 'q8', errId: 'err-q8' },
+      { name: 'q9', errId: 'err-q9' },
+    ];
+
+    requiredRadios.forEach(function(field) {
+      var selected = document.querySelector('input[name="' + field.name + '"]:checked');
+      var errEl = document.getElementById(field.errId);
+      if (!selected) {
+        errEl.style.display = 'block';
+        valid = false;
+      } else {
+        errEl.style.display = 'none';
+      }
+    });
+
+    // Q5 – todos os aspectos
+    var q5fields = ['q5a','q5b','q5c','q5d','q5e','q5f'];
+    var q5ok = q5fields.every(function(n) {
+      return document.querySelector('input[name="' + n + '"]:checked');
+    });
+    if (!q5ok) {
+      document.getElementById('err-q5').style.display = 'block';
+      valid = false;
+    } else {
+      document.getElementById('err-q5').style.display = 'none';
+    }
+
+    if (!valid) {
+      // Rolar até o primeiro erro
+      var firstErr = document.querySelector('.error-msg[style*="block"]');
+      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // Montar objeto de dados
+    function getRadio(name) {
+      var el = document.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : '';
+    }
+
+    var data = {
+      q1_unidade:       q1,
+      q2_frequencia:    getRadio('q2'),
+      q3_acompanhantes: getRadio('q3'),
+      q4_satisfacao_mabu: getRadio('q4'),
+      q5a_limpeza:      getRadio('q5a'),
+      q5b_areas_comuns: getRadio('q5b'),
+      q5c_atendimento:  getRadio('q5c'),
+      q5d_restaurante:  getRadio('q5d'),
+      q5e_cafe:         getRadio('q5e'),
+      q5f_lazer:        getRadio('q5f'),
+      q6_satisfacao_bluepark: getRadio('q6'),
+      q7_checkin:       getRadio('q7'),
+      q8_periodo:       getRadio('q8'),
+      q9_motivo:        getRadio('q9'),
+      q9_outro:         document.getElementById('q9_outro').value.trim(),
+      q10_pontos_fortes: document.getElementById('q10').value.trim(),
+      q11_melhorias:    document.getElementById('q11').value.trim(),
+      q12_comentarios:  document.getElementById('q12').value.trim(),
+    };
+
+    var btn = document.getElementById('btn-submit');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    // SUBSTITUA a URL abaixo pela URL gerada no Apps Script
+    var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzZnwC_J5ncKZ-lA65ngJMkAbJxSHhZSyNZmVdzVKf8A7iMNKcJvQ6wH97Rg9F3T7qv/exec';
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(resp) {
+      if (resp.result === 'ok') {
+        document.getElementById('survey-form').style.display = 'none';
+        document.getElementById('success').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        alert('Ocorreu um erro ao enviar. Por favor, tente novamente.');
+        btn.disabled = false;
+        btn.textContent = 'Enviar respostas';
+      }
+    })
+    .catch(function() {
+      alert('Erro de conexão. Verifique sua internet e tente novamente.');
+      btn.disabled = false;
+      btn.textContent = 'Enviar respostas';
+    });
+  });
+</script>
+</body>
+</html>
